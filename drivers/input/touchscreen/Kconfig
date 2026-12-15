@@ -996,6 +996,21 @@ config TOUCHSCREEN_MX25
 	  To compile this driver as a module, choose M here: the
 	  module will be called fsl-imx25-tcq.
 
+config TOUCHSCREEN_FT3658U
+	tristate "Focaltech FT3658U SPI touchscreen controller"
+	depends on SPI_MASTER
+	select REGMAP
+	help
+	  Say Y here if you have a Focaltech FT3658U
+	  touchscreen connected to your system over SPI.
+	  This is the touchscreen fitted to the Xiaomi POCO F4
+	  (munch): chip ID 0x5652 (app) / 0x56B2 (boot).
+	  Clean-room rewrite for mainline 7.4; firmware
+	  auto-upgrade is not implemented.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called ft3658u.
+
 config TOUCHSCREEN_FT8756
 	tristate "Focaltech FT8756 SPI touchscreen controller"
 	depends on SPI_MASTER

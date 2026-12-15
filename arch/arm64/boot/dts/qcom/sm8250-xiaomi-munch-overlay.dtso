@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * DTBO overlay for Xiaomi POCO F4 (munch) on mainline 7.4.
+ * The base DTB (sm8250-xiaomi-munch.dtb) already carries the full board
+ * description, unlike E404 where the overlay carried it onto kona-v2.1.dtb.
+ * This overlay therefore restates only the root identity, so the
+ * bootloader can select/apply it by board-id. No node overrides.
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	model = "Xiaomi POCO F4";
+	compatible = "xiaomi,munch", "qcom,sm8250";
+	qcom,board-id = <50 0>;
+};

@@ -537,7 +537,7 @@ ams667xx01_create_backlight(struct mipi_dsi_device *dsi)
 	const struct backlight_properties props = {
 		.type = BACKLIGHT_RAW,
 		.brightness = 1023,
-		.max_brightness = 2047,
+		.max_brightness = 4095,
 	};
 
 	return devm_backlight_device_register(dev, "panel0-backlight", dev, dsi,
@@ -614,6 +614,10 @@ static void ams667xx01_remove(struct mipi_dsi_device *dsi)
 static const struct of_device_id ams667xx01_of_match[] = {
 	{
 		.compatible = "xiaomi,alioth-ams667xx01",
+		.data = &alioth_desc,
+	},
+	{
+		.compatible = "xiaomi,munch-ams667xx01",
 		.data = &alioth_desc,
 	},
 	{},

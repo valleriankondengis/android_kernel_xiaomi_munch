@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-2.0-only
+menuconfig INPUT_FINGERPRINT
+	bool "Fingerprint sensors"
+	help
+	  Say Y here if you have a fingerprint sensor connected to
+	  your system. The drivers here are power/reset/IRQ shims
+	  for userspace trusted-application clients; matching
+	  happens in userspace.
+
+if INPUT_FINGERPRINT
+
+config FINGERPRINT_GOODIX
+	tristate "Goodix fingerprint sensor shim"
+	depends on INPUT_FINGERPRINT
+	help
+	  Say Y here if you have a Goodix fingerprint sensor, as
+	  fitted to some Xiaomi POCO F4 (munch) units (reset
+	  tlmm 24, irq tlmm 23, 3.0 V). Provides /dev/goodix_fp
+	  and the "uinput-goodix" input device.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called goodix_gf.
+
+config FINGERPRINT_FPC_TEE
+	tristate "FPC1020 fingerprint sensor shim"
+	depends on INPUT_FINGERPRINT
+	help
+	  Say Y here if you have an FPC1020 fingerprint sensor,
+	  as fitted to some Xiaomi POCO F4 (munch) units (reset
+	  tlmm 24, irq tlmm 23, 1.8 V). Provides the
+	  fingerprint_fpc sysfs ABI used by the stock HAL.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called fpc1020.
+
+endif
