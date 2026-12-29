@@ -74,7 +74,7 @@ cat > "$AK3_DIR/anykernel.sh" <<'AK3EOF'
 # AnyKernel3 Ramdisk Mod Script
 # osm0sis @ xda-developers
 properties() { '
-kernel.string=munch mainline 7.4.0-rc3
+kernel.string=munch mainline 7.4
 do.devicecheck=1
 do.modules=1
 do.systemless=0
@@ -120,7 +120,7 @@ for f in modules.dep modules.alias modules.softdep modules.symbols; do
 done
 echo "Modules packaged: $(find "$AK3_DIR/modules" -name '*.ko' | wc -l)"
 
-ZIP_NAME="munch-7.4.0-rc3-$(date "+%Y%m%d-%H%M%S").zip"
+ZIP_NAME="munch-7.4-$(date "+%Y%m%d-%H%M%S").zip"
 cd "$AK3_DIR"
 zip -r9 "$OUT_DIR/$ZIP_NAME" META-INF tools Image dtb anykernel.sh modules >/dev/null
 echo "Flashable zip: $OUT_DIR/$ZIP_NAME"
