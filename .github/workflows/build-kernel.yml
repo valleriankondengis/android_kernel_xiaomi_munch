@@ -17,7 +17,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install build dependencies
         run: |
@@ -33,7 +33,7 @@ jobs:
           ~/clang/bin/clang --version
 
       - name: Cache ccache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.ccache
           key: ccache-${{ github.ref_name }}-${{ github.sha }}
@@ -47,7 +47,7 @@ jobs:
           sha256sum out/*.zip | tee out/sha256.txt
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: munch-kernel-zip
           path: |
