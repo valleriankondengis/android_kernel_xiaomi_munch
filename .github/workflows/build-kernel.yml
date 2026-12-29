@@ -1,6 +1,8 @@
 name: Build munch kernel
 
 on:
+  push:
+    branches: [7.4-stable]
   workflow_dispatch:
     inputs:
       release:
@@ -53,15 +55,15 @@ jobs:
             out/sha256.txt
 
       - name: Create release
-        if: ${{ inputs.release }}
+        if: ${{ github.event_name == 'push' || inputs.release }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="munch-7.4.0-rc3-$(date +%Y%m%d)-${{ github.run_number }}"
+          TAG="munch-7.4-$(date +%Y%m%d)-${{ github.run_number }}"
           SHA=$(cat out/sha256.txt)
           gh release create "$TAG" out/*.zip \
-            --title "munch 7.4.0-rc3 build ${{ github.run_number }}" \
-            --notes "Mainline 7.4.0-rc3 kernel for POCO F4 (munch), built with Neutron Clang.
+            --title "munch 7.4 build ${{ github.run_number }}" \
+            --notes "Mainline 7.4 kernel for POCO F4 (munch), built with Neutron Clang.
 
           SHA-256:
           $SHA
