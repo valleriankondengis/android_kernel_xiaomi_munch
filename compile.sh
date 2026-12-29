@@ -103,12 +103,9 @@ AK3EOF
 rm -f "$AK3_DIR"/MUNCH-* "$AK3_DIR/Image" "$AK3_DIR/dtb" "$AK3_DIR/dtbo.img"
 cp "$IMG" "$AK3_DIR/Image"
 cp "$DTB" "$AK3_DIR/dtb"
-if command -v mkdtboimg.py >/dev/null 2>&1; then
-    mkdtboimg.py create "$AK3_DIR/dtbo.img" "$DTBO"
-else
-    echo "WARNING: mkdtboimg.py not found, packing raw .dtbo as dtbo.img" >&2
-    cp "$DTBO" "$AK3_DIR/dtbo.img"
-fi
+# dtbo is intentionally not packaged: do not overwrite the vendor
+# dtbo, which carries panel/touch overlays the ROM userspace expects.
+# AnyKernel3 flash_generic dtbo is a no-op when dtbo.img is absent.
 
 # Stage the modules built with this exact kernel into the zip, laid out
 # for /vendor_dlkm/lib/modules where Android loads vendor modules from.
@@ -125,6 +122,6 @@ echo "Modules packaged: $(find "$AK3_DIR/modules" -name '*.ko' | wc -l)"
 
 ZIP_NAME="munch-7.4.0-rc3-$(date "+%Y%m%d-%H%M%S").zip"
 cd "$AK3_DIR"
-zip -r9 "$OUT_DIR/$ZIP_NAME" META-INF tools Image dtb dtbo.img anykernel.sh modules >/dev/null
+zip -r9 "$OUT_DIR/$ZIP_NAME" META-INF tools Image dtb anykernel.sh modules >/dev/null
 echo "Flashable zip: $OUT_DIR/$ZIP_NAME"
 echo "Note: boot is unproven. Test with fastboot boot before flashing."
