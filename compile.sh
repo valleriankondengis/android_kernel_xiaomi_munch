@@ -42,7 +42,15 @@ done
 
 cd "$KERNEL_DIR"
 make O="$OUT_DIR" ARCH=arm64 LLVM=1 munch_defconfig
-make O="$OUT_DIR" ARCH=arm64 LLVM=1 -j"$JOBS" Image dtbs modules
+# munch_defconfig is pre-merged, but fragment edits must not be silently
+# ignored: re-merge munch-android.config on top, then resolve deps.
+KCONFIG_CONFIG="$OUT_DIR/.config" scripts/kconfig/merge_config.sh -m \
+    "$OUT_DIR/.config" arch/arm64/configs/munch-android.config
+make O="$OUT_DIR" ARCH=arm64 LLVM=1 olddefconfig
+# Use ccache when available so rebuilds stay fast.
+CC_ARG=()
+command -v ccache >/dev/null 2>&1 && CC_ARG=(CC="ccache clang")
+make O="$OUT_DIR" ARCH=arm64 LLVM=1 "${CC_ARG[@]}" -j"$JOBS" Image dtbs modules
 
 IMG="$OUT_DIR/arch/arm64/boot/Image"
 DTB="$OUT_DIR/arch/arm64/boot/dts/qcom/sm8250-xiaomi-munch.dtb"
