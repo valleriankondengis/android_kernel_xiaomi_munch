@@ -42,9 +42,16 @@ jobs:
       - name: Build kernel and package AnyKernel3 zip
         run: |
           export PATH="$HOME/clang/bin:$PATH"
-          ./compile.sh
+          set -o pipefail
+          ./compile.sh 2>&1 | tee build.log
           ls -lh out/*.zip
           sha256sum out/*.zip | tee out/sha256.txt
+
+      - name: Surface build errors
+        if: failure()
+        run: |
+          grep -E "error:|undefined|Error [0-9]|No rule to make|missing" build.log | tail -40 | while IFS= read -r line; do echo "::error::$line"; done
+          tail -40 build.log
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
