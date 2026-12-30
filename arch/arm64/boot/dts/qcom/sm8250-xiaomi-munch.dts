@@ -42,7 +42,7 @@
 
 	/* required for bootloader to select correct board */
 	qcom,msm-id = <QCOM_ID_SM8250 0x20001>; /* SM8250 v2.1 */
-	qcom,board-id = <50 0>; /* stock: 0x32 */
+	qcom,board-id = <0 0>; /* base DTB; board overlay carries 0x32 */
 
 	aliases {
 		serial0 = &uart6;
