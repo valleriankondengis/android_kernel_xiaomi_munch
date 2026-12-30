@@ -131,6 +131,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		bootargs = "loglevel=8 ignore_loglevel printk.devkmsg=on androidboot.hardware=qcom console=tty0 androidboot.console=ttyMSM0";
 
 		/* cont-splash framebuffer handed over by ABL */
 		framebuffer@9c000000 {
@@ -142,8 +143,6 @@
 			format = "a8r8g8b8";
 			status = "okay";
 		};
-
-		bootargs = "loglevel=8 ignore_loglevel printk.devkmsg=on androidboot.hardware=qcom console=tty0 androidboot.console=ttyMSM0";
 	};
 
 	battery: battery {
