@@ -131,7 +131,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		bootargs = "loglevel=8 ignore_loglevel printk.devkmsg=on androidboot.hardware=qcom androidboot.console=ttyMSM0";
+		bootargs = "loglevel=8 ignore_loglevel printk.devkmsg=on androidboot.hardware=qcom console=tty0 androidboot.console=ttyMSM0";
 	};
 
 	battery: battery {
