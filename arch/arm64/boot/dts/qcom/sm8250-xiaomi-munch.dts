@@ -132,6 +132,17 @@
 		#size-cells = <2>;
 		ranges;
 
+		/* cont-splash framebuffer handed over by ABL */
+		framebuffer@9c000000 {
+			compatible = "simple-framebuffer";
+			reg = <0x0 0x9c000000 0x0 0x800000>;
+			width = <1080>;
+			height = <2400>;
+			stride = <(1080 * 4)>;
+			format = "a8r8g8b8";
+			status = "okay";
+		};
+
 		bootargs = "loglevel=8 ignore_loglevel printk.devkmsg=on androidboot.hardware=qcom console=tty0 androidboot.console=ttyMSM0";
 	};
 
