@@ -103,9 +103,23 @@ AK3EOF
 rm -f "$AK3_DIR"/MUNCH-* "$AK3_DIR/Image" "$AK3_DIR/dtb" "$AK3_DIR/dtbo.img"
 cp "$IMG" "$AK3_DIR/Image"
 cp "$DTB" "$AK3_DIR/dtb"
-# dtbo is intentionally not packaged: do not overwrite the vendor
-# dtbo, which carries panel/touch overlays the ROM userspace expects.
-# AnyKernel3 flash_generic dtbo is a no-op when dtbo.img is absent.
+# Package our own dtbo.img holding only the no-op munch overlay.
+# ABL applies the dtbo partition overlay matching the hardware
+# board-id (0x32) on top of the vendor_boot DTB; left alone, that is
+# the 458 KB vendor munch overlay, whose fragments reference vendor
+# nodes and corrupt the mainline tree before the kernel can log.
+# Replacing it with our identity-only overlay keeps the mainline DTB
+# intact. AnyKernel3 write_boot flashes dtbo.img when present.
+python3 - "$DTBO" "$AK3_DIR/dtbo.img" <<'PYEOF'
+import struct, sys
+ov = open(sys.argv[1], 'rb').read()
+page = 4096
+header = struct.pack('>IIIIIIII', 0xd7b7ab1e, 0, 32, 32, 1, 32, page, 0)
+entry = struct.pack('>IIIIIIII', len(ov), 64, 0, 0, 0, 0, 0, 0)
+img = header + entry + ov
+img = img[:4] + struct.pack('>I', len(img)) + img[8:]
+open(sys.argv[2], 'wb').write(img)
+PYEOF
 
 # Stage the modules built with this exact kernel into the zip, laid out
 # for /vendor_dlkm/lib/modules where Android loads vendor modules from.
@@ -122,6 +136,6 @@ echo "Modules packaged: $(find "$AK3_DIR/modules" -name '*.ko' | wc -l)"
 
 ZIP_NAME="munch-7.4-$(date "+%Y%m%d-%H%M%S").zip"
 cd "$AK3_DIR"
-zip -r9 "$OUT_DIR/$ZIP_NAME" META-INF tools Image dtb anykernel.sh modules >/dev/null
+zip -r9 "$OUT_DIR/$ZIP_NAME" META-INF tools Image dtb dtbo.img anykernel.sh modules >/dev/null
 echo "Flashable zip: $OUT_DIR/$ZIP_NAME"
 echo "Note: boot is unproven. Test with fastboot boot before flashing."
